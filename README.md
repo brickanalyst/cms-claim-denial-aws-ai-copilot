@@ -1,0 +1,28 @@
+# U.S. Health Insurance Claim Denial & Appeal Analytics (AWS + DuckDB + AI Policy Copilot)
+
+End-to-end Healthcare Revenue Cycle Management (RCM) data engineering and Generative AI portfolio project analyzing real **CMS Marketplace Transparency in Coverage PUF (2027)** data across 4,542 health plans (`Ind_QHP`, `Ind_SADP`, and `SHOP`), paired with an event-driven **AWS S3 + Lambda** ingestion pipeline and a **grounded Gemini AI Policy Copilot** built in Streamlit.
+
+## Architecture
+
+```text
+CMS Transparency in Coverage PUF (.xlsx)
+              |
+              v
+      Amazon S3 (raw/)
+              |  ObjectCreated event
+              v
+  AWS Lambda (aws_lambda/lambda_function.py)
+    - Parses CMS header/legend offsets (header=2)
+    - Writes clean/cms_ind_qhp_validated.csv
+    - Logs row & state counts to CloudWatch
+              |
+              v
+  Local Modular ETL & SQL (src/)
+    - src/transform.py  -> cleans markers (*, **, ***, N/A), unpivots denial reasons
+    - src/models.py     -> Pydantic schema validation
+    - src/kpis.py       -> DuckDB SQL aggregations
+              |
+              v
+  Streamlit Dashboard + Grounded AI Copilot (dashboard/app.py)
+    - Interactive State/Issuer/Plan filters & Plotly denial-reason charts
+    - Gemini API (gemini-3.5-flash-lite) appeal & documentation assistant

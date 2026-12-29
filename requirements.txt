@@ -1,0 +1,9 @@
+pandas
+numpy
+openpyxl
+pydantic
+duckdb
+streamlit
+plotly
+google-genai
+pytest

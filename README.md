@@ -26,3 +26,23 @@ CMS Transparency in Coverage PUF (.xlsx)
   Streamlit Dashboard + Grounded AI Copilot (dashboard/app.py)
     - Interactive State/Issuer/Plan filters & Plotly denial-reason charts
     - Gemini API (gemini-3.5-flash-lite) appeal & documentation assistant
+
+## Pipeline Proof (AWS & Streamlit)
+
+### 1. S3 Bucket Structure (`raw/` & `clean/`)
+![S3 Raw and Clean Folders](docs/screenshots/aws01_s3_raw_and_clean.png)
+
+### 2. Automated Clean Output in S3
+![S3 Clean Output CSV](docs/screenshots/aws02_clean_output.png)
+
+### 3. AWS Lambda Trigger, Layer & Code
+![AWS Lambda Overview](docs/screenshots/aws03_lambda_overview_trigger_layer.jpg)
+
+### 4. CloudWatch Execution Log
+![CloudWatch Success Log](docs/screenshots/aws04_cloudwatch_success_log.png)
+
+### 5. Streamlit Analytics Dashboard
+![Streamlit Dashboard](docs/screenshots/streamlit01_dashboard.png)
+
+### 6. Grounded AI Policy & Appeal Copilot
+![Streamlit AI Copilot](docs/screenshots/streamlit02_dashboard_ai_agent_works.png)

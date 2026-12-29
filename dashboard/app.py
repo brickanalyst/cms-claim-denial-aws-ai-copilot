@@ -35,19 +35,6 @@ issuers = sorted(state_plans["Issuer_Name"].dropna().unique())
 sel_issuer = st.sidebar.selectbox("Issuer", issuers)
 issuer_plans = state_plans[state_plans["Issuer_Name"] == sel_issuer]
 
-"""
-# Optional API key input in sidebar for live demo
-api_key_input = st.sidebar.text_input(
-    "Gemini API Key (optional if set in env)",
-    type="password",
-    value=os.environ.get("GEMINI_API_KEY", ""),
-)
-"""
-
-default_key = os.environ.get("GEMINI_API_KEY", "")
-if not default_key and "GEMINI_API_KEY" in st.secrets:
-    default_key = st.secrets["GEMINI_API_KEY"]
-
 saved_key = os.environ.get("GEMINI_API_KEY") or st.secrets.get("GEMINI_API_KEY", "")
 
 if saved_key:
@@ -58,7 +45,6 @@ else:
         "Gemini API Key",
         type="password",
     )
-
 
 # KPI Row
 c1, c2, c3 = st.columns(3)
